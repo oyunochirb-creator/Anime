@@ -327,7 +327,7 @@ export default function App() {
       <footer className="w-full text-center py-6 text-xs text-[#8B7489] border-t border-[#F8D7E2]/60 mt-auto bg-white/40 backdrop-blur-sm">
         <div className="max-w-4xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-3 font-rounded">
           <span>
-            🌸 Bolzoo Date — Хайртай хүндээ илгээх 100% үнэгүй болзооны урилга
+            🌸 Bolzoo Date — Хайртай хүндээ илгээх хамгийн хямд болзооны урилга
           </span>
           <div className="flex items-center gap-4 text-[#FF4D82] font-bold">
             <span>16+ Хамт хийх зүйлс 🎡</span>

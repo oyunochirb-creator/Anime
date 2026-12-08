@@ -29,7 +29,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                 Bolzoo<span className="text-[#FF6B9D]">Date</span>
               </span>
               <span className="text-xs px-2 py-0.5 rounded-full bg-pink-100 text-[#FF4D82] font-extrabold border border-pink-200 hidden sm:inline-block">
-                100% Үнэгүй
+                Хамгийн хямд
               </span>
             </div>
             <span className="text-[11px] text-[#8B7489] font-medium hidden sm:block">

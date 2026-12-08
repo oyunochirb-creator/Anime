@@ -46,7 +46,7 @@ export const Step5Share: React.FC<Step5ShareProps> = ({
         </div>
         <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-100 text-emerald-700 text-xs font-black border border-emerald-200">
           <Sparkles className="w-3.5 h-3.5" />
-          <span>ҮНЭ ТӨЛБӨРГҮЙ БЭЛЭН БОЛЛОО</span>
+          <span>ХАМГИЙН ХЯМД · БЭЛЭН БОЛЛОО</span>
         </div>
         <h2 className="text-2xl sm:text-4xl font-black text-[#4A3E4E] font-rounded tracking-tight">
           Урилгын линк бэлэн боллоо! ✨

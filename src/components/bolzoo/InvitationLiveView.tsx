@@ -3,6 +3,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { Heart, Volume2, VolumeX, Sparkles, Check, ArrowLeft, Calendar, Utensils, Compass, Youtube, CheckSquare, Square, Send, Clock } from 'lucide-react';
 import { InvitationData } from '../../types/bolzoo.ts';
 import { COLOR_THEMES, MUSIC_TRACKS, FOOD_OPTIONS, ACTIVITY_OPTIONS, PRESET_DATE_OPTIONS } from '../../data/bolzooData.ts';
+import { DateCalendarPicker } from './DateCalendarPicker.tsx';
 
 interface InvitationLiveViewProps {
   invitation: InvitationData;
@@ -32,6 +33,7 @@ export const InvitationLiveView: React.FC<InvitationLiveViewProps> = ({
   );
 
   // Recipient's interactive choices
+  const [datePickMode, setDatePickMode] = useState<'presets' | 'calendar'>('calendar');
   const [chosenDate, setChosenDate] = useState<string>(
     invitation.rsvpResponse?.pickedDate || PRESET_DATE_OPTIONS[1].label
   );
@@ -397,53 +399,102 @@ export const InvitationLiveView: React.FC<InvitationLiveViewProps> = ({
                   </div>
 
                   {/* 1. Pick Date & Time */}
-                  <div className="p-4 sm:p-5 rounded-2xl bg-white/80 border border-[#F8D7E2] space-y-3">
-                    <div className="flex items-center gap-2 text-sm font-bold text-[#4A3E4E] font-rounded">
-                      <Calendar className="w-4 h-4 text-[#FF4D82]" />
-                      <span>1. Хэзээ уулзах вэ? (Өдөр & Цагаа сонгох)</span>
+                  <div className="p-4 sm:p-5 rounded-2xl bg-white/80 border border-[#F8D7E2] space-y-3.5">
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <div className="flex items-center gap-2 text-sm font-bold text-[#4A3E4E] font-rounded">
+                        <Calendar className="w-4 h-4 text-[#FF4D82]" />
+                        <span>1. Хэзээ уулзах вэ? (Өдөр & Цагаа сонгох)</span>
+                      </div>
+                      <span className="text-[11px] px-2.5 py-0.5 rounded-full bg-pink-50 border border-pink-200 text-[#FF4D82] font-bold">
+                        {chosenDate} · {chosenTime}
+                      </span>
                     </div>
 
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                      {PRESET_DATE_OPTIONS.map((opt, idx) => {
-                        const isSelected = chosenDate === opt.label && chosenTime === opt.time;
-                        return (
-                          <button
-                            key={idx}
-                            type="button"
-                            onClick={() => {
-                              setChosenDate(opt.label);
-                              setChosenTime(opt.time);
-                            }}
-                            className={`p-2.5 rounded-xl border text-left text-xs transition-all cursor-pointer flex items-center justify-between ${
-                              isSelected
-                                ? 'border-[#FF4D82] bg-pink-50 font-bold text-[#FF4D82] shadow-sm'
-                                : 'border-[#F8D7E2] bg-white text-[#4A3E4E] hover:bg-pink-50/50'
-                            }`}
-                          >
-                            <span>{opt.label}</span>
-                            <span className="text-[11px] opacity-75">{opt.time}</span>
-                          </button>
-                        );
-                      })}
+                    {/* Mode Switcher: Calendar vs Preset Examples */}
+                    <div className="grid grid-cols-2 gap-1.5 p-1 rounded-xl bg-pink-50/70 border border-pink-100">
+                      <button
+                        type="button"
+                        onClick={() => setDatePickMode('calendar')}
+                        className={`py-2 px-3 rounded-lg text-xs font-bold font-rounded transition-all cursor-pointer flex items-center justify-center gap-1.5 ${
+                          datePickMode === 'calendar'
+                            ? 'bg-gradient-to-r from-[#FF6B9D] to-[#A0C4FF] text-white shadow-sm'
+                            : 'text-[#6E5A6D] hover:bg-white/70'
+                        }`}
+                      >
+                        <Calendar className="w-3.5 h-3.5" />
+                        <span>Хуанли дээрээс сонгох</span>
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => setDatePickMode('presets')}
+                        className={`py-2 px-3 rounded-lg text-xs font-bold font-rounded transition-all cursor-pointer flex items-center justify-center gap-1.5 ${
+                          datePickMode === 'presets'
+                            ? 'bg-gradient-to-r from-[#FF6B9D] to-[#A0C4FF] text-white shadow-sm'
+                            : 'text-[#6E5A6D] hover:bg-white/70'
+                        }`}
+                      >
+                        <Clock className="w-3.5 h-3.5" />
+                        <span>Бэлэн жишээ сонголтууд</span>
+                      </button>
                     </div>
 
-                    {/* Custom Date Input if desired */}
-                    <div className="grid grid-cols-2 gap-2 pt-2">
-                      <input
-                        type="text"
-                        placeholder="Өөр өдөр бичих..."
-                        value={chosenDate}
-                        onChange={(e) => setChosenDate(e.target.value)}
-                        className="px-3 py-2 rounded-xl bg-white border border-[#F8D7E2] text-xs font-bold"
+                    {datePickMode === 'calendar' ? (
+                      <DateCalendarPicker
+                        selectedDateText={chosenDate}
+                        selectedTimeText={chosenTime}
+                        onSelectDateTime={(dateLabel, timeLabel) => {
+                          setChosenDate(dateLabel);
+                          setChosenTime(timeLabel);
+                        }}
                       />
-                      <input
-                        type="text"
-                        placeholder="Өөр цаг бичих..."
-                        value={chosenTime}
-                        onChange={(e) => setChosenTime(e.target.value)}
-                        className="px-3 py-2 rounded-xl bg-white border border-[#F8D7E2] text-xs font-bold"
-                      />
-                    </div>
+                    ) : (
+                      <div className="space-y-3">
+                        <p className="text-[11px] text-[#8B7489]">
+                          Доорх Бямба, Ням гараг зэрэг нь жишээ сонголтууд бөгөөд хүсвэл гараар эсвэл хуанлигаас өөр өдөр сонгож болно:
+                        </p>
+                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                          {PRESET_DATE_OPTIONS.map((opt, idx) => {
+                            const isSelected = chosenDate === opt.label && chosenTime === opt.time;
+                            return (
+                              <button
+                                key={idx}
+                                type="button"
+                                onClick={() => {
+                                  setChosenDate(opt.label);
+                                  setChosenTime(opt.time);
+                                }}
+                                className={`p-2.5 rounded-xl border text-left text-xs transition-all cursor-pointer flex items-center justify-between ${
+                                  isSelected
+                                    ? 'border-[#FF4D82] bg-pink-50 font-bold text-[#FF4D82] shadow-sm'
+                                    : 'border-[#F8D7E2] bg-white text-[#4A3E4E] hover:bg-pink-50/50'
+                                }`}
+                              >
+                                <span>{opt.label}</span>
+                                <span className="text-[11px] opacity-75">{opt.time}</span>
+                              </button>
+                            );
+                          })}
+                        </div>
+
+                        {/* Custom Date Input if desired */}
+                        <div className="grid grid-cols-2 gap-2 pt-1">
+                          <input
+                            type="text"
+                            placeholder="Өөр өдөр бичих..."
+                            value={chosenDate}
+                            onChange={(e) => setChosenDate(e.target.value)}
+                            className="px-3 py-2 rounded-xl bg-white border border-[#F8D7E2] text-xs font-bold"
+                          />
+                          <input
+                            type="text"
+                            placeholder="Өөр цаг бичих..."
+                            value={chosenTime}
+                            onChange={(e) => setChosenTime(e.target.value)}
+                            className="px-3 py-2 rounded-xl bg-white border border-[#F8D7E2] text-xs font-bold"
+                          />
+                        </div>
+                      </div>
+                    )}
                   </div>
 
                   {/* 2. Pick Activities (16 Choices!) */}
